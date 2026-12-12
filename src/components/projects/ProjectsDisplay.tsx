@@ -4,79 +4,97 @@ import { useState } from "react";
 import ProjectsComponent from "./ProjectsComponent";
 import { PROJECTS_LIST } from "./data/constant";
 
-const ProjectsDisplay = () => {
-  // "newest", "largest", or "sofest"
-  const [sortOrder, setSortOrder] = useState<"newest" | "largest" | "sofest">("newest");
+type SortOrder = "newest" | "largest" | "softest";
 
-  // Sort the project list based on the selected sortOrder.
-  const sortedProjects = [...PROJECTS_LIST].sort((a, b) => {
+const SORT_OPTIONS: { value: SortOrder; label: string }[] = [
+  { value: "newest", label: "Newest first" },
+  { value: "largest", label: "Largest first" },
+  { value: "softest", label: "Most software-centric" },
+];
+
+const controlClass =
+  "px-4 py-2 rounded-full bg-wz-abs-color text-wz-text-color font-wf-theme border-2 border-wz-secondary-color focus:border-wz-main-color focus:outline-none transition-colors duration-300";
+
+const ProjectsDisplay = () => {
+
+  const [sortOrder, setSortOrder] = useState<SortOrder>("newest");
+  const [query, setQuery] = useState("");
+
+  const sorted = [...PROJECTS_LIST].sort((a, b) => {
     if (sortOrder === "newest") {
       return new Date(b.time).getTime() - new Date(a.time).getTime();
     } else if (sortOrder === "largest") {
       return b.amount - a.amount;
-    } else if (sortOrder === "sofest") {
-      // Sort descending softness so the most software-centric project is first.
-      return b.softness - a.softness;
     }
-    return 0;
+    return b.softness - a.softness;
   });
 
+  const keyword = query.trim().toLowerCase();
+  const visible = keyword
+    ? sorted.filter(({ title, description, skills }) =>
+        title.toLowerCase().includes(keyword) ||
+        description.toLowerCase().includes(keyword) ||
+        skills.some((skill) => skill.toLowerCase().includes(keyword))
+      )
+    : sorted;
+
   return (
-    <div>
-      {/* Sort order controls */}
-      <div className="mb-8 flex flex-col gap-4">
-        <label className="mr-4 font-wf-title text-xl text-wz-text-color font-bold">
-          <input
-            type="radio"
-            name="sortOrder"
-            value="newest"
-            checked={sortOrder === "newest"}
-            onChange={() => setSortOrder("newest")}
-            className="mr-1 accent-wz-secondary-color"
-          />
-          Newest &rarr; Oldest
-        </label>
-        <label className="mr-4 font-wf-title text-xl text-wz-text-color font-bold">
-          <input
-            type="radio"
-            name="sortOrder"
-            value="largest"
-            checked={sortOrder === "largest"}
-            onChange={() => setSortOrder("largest")}
-            className="mr-1 accent-wz-secondary-color"
-          />
-          Largest &rarr; Smallest
-        </label>
-        <label className="mr-4 font-wf-title text-xl text-wz-text-color font-bold">
-          <input
-            type="radio"
-            name="sortOrder"
-            value="sofest"
-            checked={sortOrder === "sofest"}
-            onChange={() => setSortOrder("sofest")}
-            className="mr-1 accent-wz-secondary-color"
-          />
-          Sofeware-centric &rarr; Hardware-centric
+    <div className="w-full">
+      {/* Toolbar: search on the left, sort on the right */}
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search by keyword, skill, or description"
+          aria-label="Search projects"
+          className={`${controlClass} flex-1 min-w-0`}
+        />
+
+        <label className="flex items-center gap-2 shrink-0 font-wf-title text-wz-text-color font-bold">
+          <span className="whitespace-nowrap">Sorted by:</span>
+          <select
+            value={sortOrder}
+            onChange={(event) => setSortOrder(event.target.value as SortOrder)}
+            className={`${controlClass} cursor-pointer`}
+          >
+            {SORT_OPTIONS.map(({ value, label }) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
         </label>
       </div>
 
-      {/* Display the sorted projects */}
-      <div className="flex flex-row flex-wrap gap-8">
-        {sortedProjects.map((project, index) => (
-          <ProjectsComponent
-            key={index}
-            imagePath={project.imagePath}
-            title={project.title}
-            description={project.description}
-            gitHub={project.gitHub}
-            linkPath={project.linkPath}
-            skills={project.skills}
-            time={project.time}
-            amount={project.amount}
-            softness={project.softness}
-          />
-        ))}
-      </div>
+      <p className="font-wf-theme text-wz-text-color text-base opacity-70 mb-8">
+        {keyword
+          ? `${visible.length} of ${PROJECTS_LIST.length} projects`
+          : `${PROJECTS_LIST.length} projects`}
+      </p>
+
+      {visible.length === 0 ? (
+        <p className="font-wf-theme text-wz-text-color text-lg">
+          No projects match &ldquo;{query.trim()}&rdquo;.
+        </p>
+      ) : (
+        <div className="flex flex-row flex-wrap gap-8">
+          {visible.map((project) => (
+            <ProjectsComponent
+              key={project.title}
+              imagePath={project.imagePath}
+              title={project.title}
+              description={project.description}
+              gitHub={project.gitHub}
+              linkPath={project.linkPath}
+              skills={project.skills}
+              time={project.time}
+              amount={project.amount}
+              softness={project.softness}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 };

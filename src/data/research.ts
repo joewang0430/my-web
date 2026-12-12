@@ -31,7 +31,7 @@ export const RESEARCH_EXPERIENCE = [
         title: "General-Purpose Intelligent Edge Device for IoT",
         affiliation: "Capstone Project, University of Toronto ECE",
         supervisor: "Prof. Ali Bereyhi",
-        period: "",
+        period: "Sept 2026 – Present",
         detail: "Designing a low-cost edge device that runs lightweight LLMs on board and can be configured for different IoT applications through natural-language instructions.",
         href: "",
     },

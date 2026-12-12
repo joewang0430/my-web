@@ -6,7 +6,7 @@ export default function PlanningAgentPage() {
             <div className="container mx-auto px-4 flex flex-col items-start justify-between max-w-5xl lg:gap-x-8 mt-24 mb-12">
                 <h1 className="text-7xl font-bold text-wz-main-color font-funnel-display self-start">AI Government Planning Writing Agent</h1>
                 <p className="text-wz-text-color mt-8 font-wf-theme text-lg">
-                    This is an outsourcing project I completed for a company in China in two months. The project obtained a Computer Software Copyright in China (Registration No. 17741364).
+                    I developed this platform over two months for <span className="font-bold">Zhejiang Lab</span>, a research institution in China. The software received a <span className="font-bold">Chinese software copyright registration</span> (Registration No. 2025SR2485166; Certificate No. 17141364). I am also a co-inventor of a related granted <span className="font-bold">Chinese invention patent</span> on domain-specific knowledge question answering (CN121166728B, granted October 2026).
                 </p>
                 <p className="mt-4 font-wf-theme text-lg">
                     <span className="text-wz-main-color font-bold">Tech Stack: </span>

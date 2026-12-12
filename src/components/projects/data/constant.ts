@@ -1,6 +1,17 @@
+export interface Project {
+    wzdid?: number;      // WZD number; omit the line entirely if the project has none
+    imagePath: string;
+    title: string;
+    description: string;
+    gitHub?: string;     // omit if there is no public repository
+    linkPath: string;
+    skills: string[];
+    time: string;        // ISO date
+    amount: number;      // lines of code
+    softness: number;    // higher = more software-centric
+}
 
-
-export const PROJECTS_LIST = [
+export const PROJECTS_LIST: Project[] = [
     {
         imagePath: "gis_mapping.jpg",
         title: "GIS Mapper",
@@ -97,6 +108,7 @@ export const PROJECTS_LIST = [
         softness: 9,        // Higher value = more software-centric
     },
     {
+        wzdid: 606,
         imagePath: "no_pic_yet.jpg",
         title: "(Under dev) ReverC",
         description: "Othello (Reversi) platform: allowing any combination of AI (LLM) / custom C code / human players. Supports users to upload and play with their own algorithms.",
@@ -107,6 +119,7 @@ export const PROJECTS_LIST = [
         softness: 9,        // Higher value = more software-centric
     },
     {
+        wzdid: 308,
         imagePath: "planning_agent.jpg",
         title: "Government Planning Agent",
         description: "An AI agent app based on an external knowledge base that supports generating government planning articles (in Chinese) and revise.",
@@ -117,6 +130,7 @@ export const PROJECTS_LIST = [
         softness: 9,        // Higher value = more software-centric
     },
     {
+        wzdid: 1020,
         imagePath: "no_pic_yet.jpg",
         title: "(Under dev) Heap Hopper",
         description: "Console Game that player control a rolling ball to avoid falling tiles and meanwhile eat coins as much as possible.",
@@ -127,6 +141,7 @@ export const PROJECTS_LIST = [
         softness: 9,        // Higher value = more software-centric
     },
     {
+        wzdid: 607,
         imagePath: "no_pic_yet.jpg",
         title: "(Under dev) Chase",
         description: "AlphaZero-like AI but playing Othello, based on CNN & MCTS-Monte Carlo Tree Search",
@@ -137,6 +152,7 @@ export const PROJECTS_LIST = [
         softness: 9,        // Higher value = more software-centric
     },
     {
+        wzdid: 1080,
         imagePath: "no_pic_yet.jpg",
         title: "(Under dev) WhoistheSpy AI version",
         description: "Player play the traditional game 'Who is the Spy' with several AI agents.",
@@ -147,15 +163,3 @@ export const PROJECTS_LIST = [
         softness: 9,        // Higher value = more software-centric
     },
 ];
-
-
-/*
-interface ProjectsComponentProps {
-  imagePath: string;
-  title: string;
-  description: string;
-  gitHub?: string;       
-  linkPath: string;   
-  skills: string[];
-}
-*/

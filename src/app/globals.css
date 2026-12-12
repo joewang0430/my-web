@@ -71,8 +71,11 @@
   }
 }
 
+/* Must track the same variables the sections paint with, otherwise any page
+   shorter than the viewport shows a mismatched strip below the content. */
 body {
-  color: var(--foreground);
-  background: var(--background);
+  color: var(--wz-text-color);
+  background: var(--wz-bg-color);
+  min-height: 100vh;
   font-family: Arial, Helvetica, sans-serif, var(--font-encode-sans-sc); /* Add the font variable */
 }

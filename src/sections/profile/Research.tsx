@@ -6,12 +6,8 @@ const titleClass = "font-wf-title text-wz-main-color font-bold text-xl";
 const Research = () => {
     return (
         <section id="research" className="flex items-center justify-center bg-wz-bg-color">
-            <div className="container mx-auto px-4 flex flex-col items-start max-w-4xl mt-16 mb-8">
-                <h1 className="text-5xl font-bold text-wz-main-color font-funnel-display mb-10 self-start">
-                    Research
-                </h1>
-
-                <h2 className="text-3xl font-bold text-wz-main-color font-funnel-display mb-6">
+            <div className="container mx-auto px-4 flex flex-col items-start max-w-4xl mt-28 mb-8">
+                <h2 className="text-5xl font-bold text-wz-main-color font-funnel-display mb-8 self-start">
                     Publications &amp; Preprints
                 </h2>
                 <ol className="w-full flex flex-col gap-8 mb-14">
@@ -44,7 +40,7 @@ const Research = () => {
                     ))}
                 </ol>
 
-                <h2 className="text-3xl font-bold text-wz-main-color font-funnel-display mb-6">
+                <h2 className="text-5xl font-bold text-wz-main-color font-funnel-display mb-8 self-start">
                     Research Experience
                 </h2>
                 <ul className="w-full flex flex-col gap-8">
